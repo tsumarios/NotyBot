@@ -1,0 +1,15 @@
+[Unit]
+Description=Telegram Bot for monitoring public IP address changes and system health
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=<user>
+WorkingDirectory=/home/<user>/notybot
+ExecStart=/home/<user>/notybot/venv/bin/python3 /home/<user>/notybotbot/main.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
+
