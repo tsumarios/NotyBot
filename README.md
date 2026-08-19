@@ -7,7 +7,7 @@ A secure, lightweight Telegram bot designed to monitor Linux home servers on Ras
 ## 🌟 Features
 
 * **Proactive Alerts:** Runs background jobs to notify you immediately if:
-  * Your public IP address changes
+  * Your public IP address changes (and updated your associated DuckDNS)
   * The CPU overheats or experiences thermal/power throttling
   * Storage drives drop below critical thresholds
   * Monitored system services go down
@@ -57,6 +57,8 @@ Open `main.py` and update the configuration section at the top of the file:
 ```python
 TOKEN = "YOUR_BOT_TOKEN_HERE"
 CHAT_IDS = {123456789, 987654321}  # Add your Telegram Chat ID(s) here
+DNS_DOMAIN = "<dns_domain_here>"    # Add DuckDNS domain here
+DNS_TOKEN = "<dns_token_here>"  # Add DuckDNS token here
 WATCHLIST = ["sshd", "wg-quick@wg0"]  # Add services you want to monitor
 ```
 
