@@ -13,9 +13,12 @@ from telegram.constants import ParseMode
 
 # --- Configuration ---
 TOKEN = "<bot_token_here>"  # NOTE: Add bot token here
-CHAT_IDS = {<chat_id(s)_here>}  # Security: Only respond to authorised ID(s)    # NOTE: Add chat ids here
+CHAT_IDS = {<chat_id(s)_here>}  # Security: Only respond to authorised ID(s)  # NOTE: Add chat ids here
 IP_ENDPOINT = "https://myip.wtf/text"
 LAST_IP_CACHE_FILE = "last_ip.txt"
+DNS_DOMAIN = "<dns_domain_here>"    # NOTE: Add DuckDNS domain here
+DNS_TOKEN = "<dns_token_here>"  # NOTE: Add DuckDNS token here
+DNS_UPDATE_URL = f"https://www.duckdns.org/update?domains={DNS_DOMAIN}&token={DNS_TOKEN}"
 WATCHLIST = ["sshd", "wg-quick@wg0"]    # NOTE: Update with services you want to watch
 # Enable logging
 logging.basicConfig(format='%(asctime)s - %(name)s - %(levelname)s - %(message)s', level=logging.INFO)
@@ -156,6 +159,15 @@ async def _check_ip_logic(context: ContextTypes.DEFAULT_TYPE):
             await context.bot.send_message(chat_id=chat_id, text=msg, parse_mode=ParseMode.HTML)
         with open(LAST_IP_CACHE_FILE, "w") as f:
             f.write(current_ip)
+
+        # Update DuckDNS
+        try:
+            r = requests.get(DNS_UPDATE_URL, timeout=10)
+            r.raise_for_status()
+            dns_update_success = r.text.strip()
+            msg += f"DNS update {dns_update_success}"
+        except requests.exceptions.RequestException as e:
+            msg += f"\nError while updating DNS: {e}"
 
 
 # --- Commands ---
