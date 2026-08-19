@@ -7,7 +7,7 @@ A secure, lightweight Telegram bot designed to monitor Linux home servers on Ras
 ## 🌟 Features
 
 * **Proactive Alerts:** Runs background jobs to notify you immediately if:
-  * Your public IP address changes (and updated your associated DuckDNS)
+  * Your public IP address changes (and updates your associated DuckDNS)
   * The CPU overheats or experiences thermal/power throttling
   * Storage drives drop below critical thresholds
   * Monitored system services go down
